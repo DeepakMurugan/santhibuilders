@@ -74,7 +74,7 @@ function ProjectsHeroSection() {
           aria-hidden="true"
           className="h-full w-full object-cover"
           fetchPriority="high"
-          src={"/images/excellence.jpg"}
+          src={"/images/hero2.jpeg"}
         />
         <div className="absolute inset-0 bg-linear-to-r from-[#08111f]/95 via-[#08111f]/75 to-[#08111f]/30" />
         <div className="absolute inset-0 bg-linear-to-t from-[#08111f]/40 via-transparent to-transparent" />

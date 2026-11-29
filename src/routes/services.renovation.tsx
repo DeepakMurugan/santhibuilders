@@ -27,10 +27,13 @@ function Renovation() {
         <section className={"construction-service-hero relative flex items-center overflow-hidden py-16 sm:py-20"}>
           <div className={"absolute inset-0 z-0"}>
             <div className={"construction-service-hero__overlay absolute inset-0 z-10"}></div>
-            <div
-              className={"w-full h-full bg-cover bg-center transition-transform duration-[20000ms] scale-105"}
-              style={{ backgroundImage: "url('/images/renova.png')" }}
-            ></div>
+            <img
+              alt={""}
+              aria-hidden={"true"}
+              className={"w-full h-full object-cover object-center transition-transform duration-[20000ms] scale-105"}
+              fetchPriority={"high"}
+              src={"/images/excellence.jpg"}
+            />
           </div>
           <div className={"relative z-20 max-w-container-max mx-auto px-margin-mobile md:px-gutter w-full"}>
             <div className={"max-w-2xl reveal active"}>
@@ -246,7 +249,7 @@ function Renovation() {
             <div className={"space-y-6"}>
               <div className={"before-after-container aspect-[16/9] rounded-2xl group shadow-lg"}>
                 <div className={"absolute inset-0"}>
-                  <img className={"w-full h-full object-cover"} data-alt={"A photo of a dilapidated, old Chennai bungalow with chipped paint, overgrown vines, and cracked facade. The lighting is overcast and moody, highlighting the structural decay. The style is raw documentary photography."} src={"https://lh3.googleusercontent.com/aida-public/AB6AXuC5R43yEk0b48ViXP4TYK15s7Kdq98Wc1wOjddSCbFLZzGncSbZ1lInQSzEV9rrYKXNcYatWXgKdiV-3kKl3C3pxDqGtIRDjt5Rn1U8qycRk9LLzkUR5LPHZNrSvEr2AOmUjzdhwQhW9hk9XrepUlfiVwY-3RMeaK0kuj-O4G4iLTjXS2PMmI2JhnKzNQGrqn4SHRPj0WhMiNu8XbeKcsVKbfBvEtv1vOLggZhiTj4x3i4gqqTUMCtUk4Apc1kp5mGINtOZFqYgNeSr"} />
+                  <img className={"w-full h-full object-cover"} data-alt={"A photo of a dilapidated, old Chennai bungalow with chipped paint, overgrown vines, and cracked facade. The lighting is overcast and moody, highlighting the structural decay. The style is raw documentary photography."} src={"DOG"} />
                   <div className={"absolute top-4 left-4 bg-black/50 text-white px-3 py-1 rounded-md text-xs font-bold backdrop-blur-sm"}>
                     BEFORE
                   </div>
