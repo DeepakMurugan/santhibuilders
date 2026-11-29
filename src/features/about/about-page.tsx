@@ -63,7 +63,8 @@ function AboutHeroSection({ activeHeroSlide, currentSlide, onPrev, onNext, onSel
             <div className={"w-full h-full bg-cover bg-center scale-105"} style={{ backgroundImage: `url('${slide.image}')` }}></div>
           </div>
         ))}
-        <div className={"absolute inset-0 bg-gradient-to-r from-on-surface via-on-surface/60 to-transparent"}></div>
+        {/* <div className={"absolute inset-0 bg-gradient-to-r from-on-surface/65 via-on-surface/30 to-transparent"}></div> */}
+                <div className={"absolute inset-0 bg-gradient-to-r from-on-surface via-on-surface/60 to-transparent"}></div>
         <div className={"blueprint-pattern absolute inset-0 opacity-10"}></div>
       </div>
       <div className={"relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-gutter w-full"}>

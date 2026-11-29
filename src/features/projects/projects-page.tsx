@@ -72,12 +72,12 @@ function ProjectsHeroSection() {
         <img
           alt=""
           aria-hidden="true"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-center"
           fetchPriority="high"
           src={"/images/hero2.jpeg"}
         />
-        <div className="absolute inset-0 bg-linear-to-r from-[#08111f]/95 via-[#08111f]/75 to-[#08111f]/30" />
-        <div className="absolute inset-0 bg-linear-to-t from-[#08111f]/40 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#08111f]/70 via-[#08111f]/42 to-[#08111f]/8" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#08111f]/24 via-transparent to-transparent" />
       </div>
       <div className="relative z-10 mx-auto w-full max-w-container-max px-margin-mobile py-14 sm:py-20 md:px-gutter lg:py-24">
         <div className="max-w-3xl">
@@ -173,7 +173,7 @@ function ProjectsGridSection({
               >
                 <img
                   alt={image.alt}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   decoding="async"
                   loading="lazy"
                   sizes={
@@ -206,7 +206,7 @@ function ProjectsGridSection({
               >
                 <img
                   alt={project.title}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   decoding="async"
                   loading="lazy"
                   sizes={

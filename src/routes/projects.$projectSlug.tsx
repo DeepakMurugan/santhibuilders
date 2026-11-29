@@ -1,6 +1,6 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, MapPin, MoveUpRight } from "lucide-react";
-import { useState } from "react";
+import { ArrowLeft, ArrowRight, MapPin, MoveUpRight, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import {
   type CarouselApi,
   Carousel,
@@ -48,6 +48,46 @@ function ProjectDetail() {
   const project = projects[params.projectSlug as ProjectSlug];
   const [galleryApi, setGalleryApi] = useState<CarouselApi>();
   const [testimonialApi, setTestimonialApi] = useState<CarouselApi>();
+  const [lightboxApi, setLightboxApi] = useState<CarouselApi>();
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState<number | null>(null);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = lightboxRef.current;
+
+    if (!dialog) {
+      return;
+    }
+
+    if (activeGalleryIndex !== null && !dialog.open) {
+      dialog.showModal();
+    } else if (activeGalleryIndex === null && dialog.open) {
+      dialog.close();
+    }
+  }, [activeGalleryIndex]);
+
+  useEffect(() => {
+    if (!lightboxApi || activeGalleryIndex === null) {
+      return;
+    }
+
+    lightboxApi.scrollTo(activeGalleryIndex);
+  }, [activeGalleryIndex, lightboxApi]);
+
+  useEffect(() => {
+    if (!lightboxApi) {
+      return;
+    }
+
+    const updateActiveImage = () => {
+      setActiveGalleryIndex(lightboxApi.selectedScrollSnap());
+    };
+
+    lightboxApi.on("select", updateActiveImage);
+    return () => {
+      lightboxApi.off("select", updateActiveImage);
+    };
+  }, [lightboxApi]);
 
   if (!project) {
     throw notFound();
@@ -66,16 +106,16 @@ function ProjectDetail() {
 
   return (
     <main className="overflow-hidden bg-white text-on-surface">
-      <section className="relative isolate flex min-h-[38rem] items-end overflow-hidden bg-[#07111d] md:min-h-[46rem]">
+      <section className="relative isolate flex min-h-[32rem] items-end overflow-hidden bg-[#07111d] md:min-h-[40rem]">
         <img
           alt={`${project.title} residential project`}
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
           src={project.hero}
         />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,13,24,0.94)_0%,rgba(5,13,24,0.7)_46%,rgba(5,13,24,0.12)_100%),linear-gradient(0deg,rgba(5,13,24,0.72)_0%,transparent_65%)]" />
-        <div className="mx-auto w-full max-w-container-max px-margin-mobile pb-12 pt-28 text-white md:px-margin-desktop md:pb-20">
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,13,24,0.4)_0%,rgba(5,13,24,0.2)_46%,rgba(5,13,24,0.03)_100%),linear-gradient(0deg,rgba(5,13,24,0.32)_0%,transparent_65%)]" />
+        <div className="mx-auto w-full max-w-container-max px-margin-mobile pb-10 pt-24 text-white md:px-margin-desktop md:pb-16 md:pt-28">
           <Link
-            className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+            className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 md:mb-10"
             to="/projects"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
@@ -138,12 +178,17 @@ function ProjectDetail() {
               <h2 className="text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
                 A closer look
               </h2>
+              <p className="mt-2 text-sm text-on-surface-variant">
+                Open an image to view it full size, then swipe or use the arrows to browse.
+              </p>
             </div>
-            <CarouselControls
-              label="project gallery"
-              onNext={() => galleryApi?.scrollNext()}
-              onPrevious={() => galleryApi?.scrollPrev()}
-            />
+            {project.gallery.length > 1 && (
+              <CarouselControls
+                label="project gallery"
+                onNext={() => galleryApi?.scrollNext()}
+                onPrevious={() => galleryApi?.scrollPrev()}
+              />
+            )}
           </div>
           <Carousel
             opts={{ align: "start", loop: true }}
@@ -152,21 +197,136 @@ function ProjectDetail() {
             <CarouselContent className="-ml-4">
               {project.gallery.map((image, index) => (
                 <CarouselItem className="basis-[88%] pl-4 sm:basis-2/3 lg:basis-1/2" key={image}>
-                  <div className="group relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-surface-container-low">
+                  <button
+                    aria-label={`Open ${project.title} gallery image ${index + 1}`}
+                    className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-[1.75rem] bg-surface-container-low text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    onClick={() => setActiveGalleryIndex(index)}
+                    type="button"
+                  >
                     <img
                       alt={`${project.title} project gallery view ${index + 1}`}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
                       loading="lazy"
                       src={image}
                     />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07111d]/70 to-transparent px-5 pb-5 pt-14 text-sm font-semibold text-white">
                       {project.title} · View {String(index + 1).padStart(2, "0")}
                     </div>
-                  </div>
+                    <span aria-hidden="true" className="absolute right-4 top-4 rounded-full border border-white/20 bg-[#07111d]/55 px-3 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      View larger
+                    </span>
+                  </button>
                 </CarouselItem>
               ))}
             </CarouselContent>
           </Carousel>
+          <dialog
+            aria-label={`${project.title} project gallery`}
+            aria-modal="true"
+            className="project-gallery-lightbox fixed m-auto max-h-none w-[calc(100vw-1.5rem)] max-w-6xl overflow-visible border-0 bg-transparent p-0 text-white"
+            onCancel={(event) => {
+              event.preventDefault();
+              setActiveGalleryIndex(null);
+            }}
+            onClick={(event) => {
+              const bounds = event.currentTarget.getBoundingClientRect();
+              const clickedBackdrop =
+                event.clientX < bounds.left ||
+                event.clientX > bounds.right ||
+                event.clientY < bounds.top ||
+                event.clientY > bounds.bottom;
+
+              if (clickedBackdrop) {
+                setActiveGalleryIndex(null);
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.defaultPrevented) {
+                return;
+              }
+
+              if (event.key === "Escape") {
+                event.preventDefault();
+                setActiveGalleryIndex(null);
+              } else if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                lightboxApi?.scrollPrev();
+              } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                lightboxApi?.scrollNext();
+              }
+            }}
+            onClose={() => {
+              setActiveGalleryIndex(null);
+              setLightboxApi(undefined);
+            }}
+            ref={lightboxRef}
+          >
+            <div className="relative rounded-3xl border border-white/10 bg-[#07111d]/95 p-3 shadow-2xl backdrop-blur-xl sm:p-5 md:p-6">
+              <button
+                aria-label="Close image viewer"
+                className="absolute right-5 top-5 z-20 flex size-10 items-center justify-center rounded-full border border-white/15 bg-[#07111d]/80 text-white shadow-lg backdrop-blur transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-7 sm:top-7"
+                onClick={() => setActiveGalleryIndex(null)}
+                type="button"
+              >
+                <X aria-hidden="true" className="size-5" />
+              </button>
+              <div className="relative mt-8 overflow-hidden rounded-2xl border border-white/10 bg-black/20 sm:mt-4">
+                {activeGalleryIndex !== null && (
+                  <Carousel
+                    className="w-full"
+                    opts={{ align: "center", loop: true }}
+                    setApi={setLightboxApi}
+                  >
+                    <CarouselContent className="ml-0">
+                      {project.gallery.map((image, index) => (
+                        <CarouselItem className="basis-full pl-0" key={`lightbox-${image}`}>
+                          <img
+                            alt={`${project.title} project gallery view ${index + 1}`}
+                            className="h-[68vh] max-h-[48rem] min-h-48 w-full object-contain"
+                            draggable={false}
+                            src={image}
+                          />
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
+                  </Carousel>
+                )}
+                {project.gallery.length > 1 && (
+                  <>
+                    <button
+                      aria-label="Previous project image"
+                      className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#07111d]/75 text-white shadow-lg backdrop-blur transition hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-5 sm:size-12"
+                      onClick={() => lightboxApi?.scrollPrev()}
+                      type="button"
+                    >
+                      <ArrowLeft aria-hidden="true" className="size-5" />
+                    </button>
+                    <button
+                      aria-label="Next project image"
+                      className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#07111d]/75 text-white shadow-lg backdrop-blur transition hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-5 sm:size-12"
+                      onClick={() => lightboxApi?.scrollNext()}
+                      type="button"
+                    >
+                      <ArrowRight aria-hidden="true" className="size-5" />
+                    </button>
+                  </>
+                )}
+              </div>
+              <div className="flex items-center justify-between gap-4 px-1 pb-1">
+                <p className="text-sm font-semibold text-white sm:text-base">
+                  {project.title}
+                  <span className="ml-2 text-white/55">
+                    Image {String((activeGalleryIndex ?? 0) + 1).padStart(2, "0")} /{" "}
+                    {String(project.gallery.length).padStart(2, "0")}
+                  </span>
+                </p>
+                <p className="hidden text-xs font-medium text-white/50 sm:block">
+                  Use arrow keys to browse
+                </p>
+              </div>
+            </div>
+          </dialog>
         </div>
       </section>
 
@@ -285,7 +445,7 @@ function ProjectDetail() {
             <img
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 size-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+              className="absolute inset-0 size-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105 group-focus-visible:scale-105"
               loading="lazy"
               src={nextProject.image}
             />

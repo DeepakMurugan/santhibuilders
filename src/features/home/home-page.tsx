@@ -565,7 +565,7 @@ function HomeProjectsSection({
                   <article className="group/card relative h-[28rem] overflow-hidden rounded-[1.75rem] bg-[#08111f] shadow-lg ring-1 ring-black/5 sm:h-[32rem] sm:rounded-[2rem]">
                     <img
                       alt={project.title}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover/card:scale-105"
+                      className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover/card:scale-105"
                       loading="lazy"
                       src={project.image}
                     />
