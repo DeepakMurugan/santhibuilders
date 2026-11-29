@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Facebook, Instagram, Youtube } from "lucide-react";
 import { ConstructionEnquiryForm } from "@/components/construction-enquiry-form";
 import { useReveal } from "@/hooks/use-reveal";
-import { PROJECT_LISTING_ITEMS } from "@/features/projects";
+import { PROJECT_DETAILS, PROJECT_LISTING_ITEMS } from "@/features/projects";
 import {
   type CarouselApi,
   Carousel,
@@ -72,14 +72,6 @@ const testimonialHighlights = [
   },
 ] as const;
 
-const residentialMeta: Record<string, { status: string; location: string; builtUp: string }> = {
-  "shanthi-residency": { status: "Completed", location: "Puducherry", builtUp: "To be confirmed" },
-  "shobana-residency": { status: "Completed", location: "Pinnachikuppam, Puducherry", builtUp: "2,467 sq.ft" },
-  "velmurugan-residency": { status: "Completed", location: "Puducherry", builtUp: "To be confirmed" },
-  "kannan-residency": { status: "Completed", location: "Puducherry", builtUp: "To be confirmed" },
-  "arumugam-residency": { status: "Ongoing", location: "Puthukuppam, Puducherry", builtUp: "1,273 sq.ft" },
-};
-
 const trustedClientLogos = [
   {
     alt: "Partner 1",
@@ -143,7 +135,7 @@ export function HomePage() {
   const [portfolioApi, setPortfolioApi] = useState<CarouselApi>();
   const [testimonialApi, setTestimonialApi] = useState<CarouselApi>();
 
-  const residentialProjects = PROJECT_LISTING_ITEMS.filter((project) => project.type === "Residential").slice(0, 6);
+  const residentialProjects = PROJECT_LISTING_ITEMS.filter((project) => project.type === "Residential");
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
@@ -563,11 +555,7 @@ function HomeProjectsSection({
         >
           <CarouselContent className="-ml-3 md:-ml-4">
             {residentialProjects.map((project) => {
-              const meta = residentialMeta[project.slug] ?? {
-                status: project.status,
-                location: "Puducherry",
-                builtUp: "To be confirmed",
-              };
+              const meta = PROJECT_DETAILS[project.slug];
 
               return (
                 <CarouselItem
@@ -606,7 +594,7 @@ function HomeProjectsSection({
                             Built-up area
                           </p>
                           <p className="mt-1 truncate text-sm font-bold text-white sm:text-base">
-                            {meta.builtUp}
+                            {meta.builtUpArea}
                           </p>
                         </div>
                         <Link

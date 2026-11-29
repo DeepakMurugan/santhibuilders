@@ -7,7 +7,10 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { PROJECT_DETAILS } from "@/features/projects/data/projects";
+import {
+  PROJECT_DETAILS,
+  PROJECT_LISTING_ITEMS,
+} from "@/features/projects/data/projects";
 import { testimonials } from "@/features/testimonials/testimonials";
 
 const projects = PROJECT_DETAILS;
@@ -49,6 +52,17 @@ function ProjectDetail() {
   if (!project) {
     throw notFound();
   }
+
+  const projectIndex = PROJECT_LISTING_ITEMS.findIndex(
+    (item) => item.slug === params.projectSlug,
+  );
+
+  if (projectIndex === -1) {
+    throw notFound();
+  }
+
+  const nextProjectIndex = (projectIndex + 1) % PROJECT_LISTING_ITEMS.length;
+  const nextProject = PROJECT_LISTING_ITEMS[nextProjectIndex];
 
   return (
     <main className="overflow-hidden bg-white text-on-surface">
@@ -256,6 +270,40 @@ function ProjectDetail() {
           <Link className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline" to="/contact-us">
             Enquire now
             <MoveUpRight aria-hidden="true" className="size-4" />
+          </Link>
+        </div>
+      </section>
+
+      <section aria-label="Next project" className="bg-white px-margin-mobile pb-12 md:px-margin-desktop md:pb-20">
+        <div className="mx-auto max-w-container-max">
+          <Link
+            aria-label={`View next project: ${nextProject.title}`}
+            className="group relative isolate flex min-h-[18rem] items-end overflow-hidden rounded-[1.75rem] bg-[#08111f] shadow-xl ring-1 ring-black/5 transition duration-500 hover:-translate-y-1 hover:shadow-2xl hover:ring-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:min-h-[22rem] sm:rounded-[2rem] lg:min-h-[27rem]"
+            params={{ projectSlug: nextProject.slug }}
+            to="/projects/$projectSlug"
+          >
+            <img
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 size-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+              loading="lazy"
+              src={nextProject.image}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#08111f]/95 via-[#08111f]/45 to-transparent transition-opacity duration-500 group-hover:opacity-80 lg:bg-gradient-to-r lg:from-[#08111f]/20 lg:via-transparent lg:to-transparent" />
+            <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-[38%] bg-[#111820] lg:block" />
+            <div className="relative z-10 flex min-h-[18rem] w-full items-end justify-between gap-5 p-6 text-white sm:min-h-[22rem] sm:p-10 lg:min-h-[27rem] lg:w-[38%] lg:items-center lg:bg-[#111820] lg:px-12">
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-sky-300 sm:text-xs">
+                  Next Project
+                </p>
+                <h2 className="mt-3 max-w-sm text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+                  {nextProject.title}
+                </h2>
+              </div>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur transition duration-300 group-hover:translate-x-1 group-hover:border-primary group-hover:bg-primary group-focus-visible:translate-x-1 sm:size-12">
+                <MoveUpRight aria-hidden="true" className="size-5 transition-transform duration-300 group-hover:rotate-45" />
+              </span>
+            </div>
           </Link>
         </div>
       </section>
