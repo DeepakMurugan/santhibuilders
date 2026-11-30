@@ -376,12 +376,12 @@ function ProjectDetail() {
                         {testimonial.quote}
                       </blockquote>
                       <div className="mt-8 flex items-center gap-4 border-t border-white/10 pt-6">
-                        <img
+                        {/* <img
                           alt=""
                           className="size-12 rounded-full border border-white/15 object-cover"
                           loading="lazy"
                           src={testimonial.avatar}
-                        />
+                        /> */}
                         <div>
                           <p className="font-bold">{testimonial.name}</p>
                           <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-white/55">

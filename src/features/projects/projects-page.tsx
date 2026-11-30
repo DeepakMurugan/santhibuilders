@@ -7,35 +7,64 @@ type ProjectFilter = (typeof PROJECT_FILTERS)[number];
 
 const INTERIOR_GALLERY_IMAGES = [
   {
-    src: "/images/living-room.jpg",
+    src: "/images/pro/kan2.jpeg",
     alt: "Modern living room interior",
-    size: "wide",
   },
   {
-    src: "/images/project/s11.jpeg",
+    src: "/images/pro/kan3.jpeg",
     alt: "Residential entry hallway",
-    size: "tall",
   },
   {
-    src: "/images/project/s44.jpeg",
+    src: "/images/pro/kan4.jpeg",
     alt: "Residential kitchen interior",
-    size: "square",
   },
   {
-    src: "/images/project/s22.jpeg",
-    alt: "Residential home exterior",
-    size: "square",
+    src: "/images/pro/go3.jpeg",
+    alt: "Modern living room interior",
   },
   {
-    src: "/images/project/s33.jpeg",
-    alt: "Residential home exterior",
-    size: "square",
+    src: "/images/pro/go4.jpg",
+    alt: "Residential entry hallway",
   },
   {
-    src: "/images/project/s55.jpeg",
-    alt: "Residential home exterior",
-    size: "wide",
+    src: "/images/pro/go5.jpeg",
+    alt: "Residential kitchen interior",
   },
+  {
+    src: "/images/pro/shan2.jpg",
+    alt: "Modern living room interior",
+  },
+  {
+    src: "/images/pro/shan3.jpg",
+    alt: "Residential entry hallway",
+  },
+  {
+    src: "/images/pro/shan5.jpg",
+    alt: "Residential  interior",
+  },
+  {
+    src: "/images/pro/sob3.jpeg",
+    alt: "Modern living room interior",
+  },
+  {
+    src: "/images/pro/sob4.jpeg",
+    alt: "Residential entry hallway",
+  },
+  {
+    src: "/images/pro/sob5.jpeg",
+    alt: "Residential kitchen interior",
+  },
+    {
+    src: "/images/pro/sob6.jpg",
+    alt: "Residential kitchen interior",
+  },
+
+      {
+    src: "/images/pro/shan2.jpg",
+    alt: "Residential kitchen interior",
+  },
+
+
 ] as const;
 
 export function ProjectsPage() {
@@ -164,11 +193,17 @@ function ProjectsGridSection({
       className="mx-auto max-w-container-max px-margin-mobile py-10 md:px-gutter md:py-16 lg:py-20"
       id="project-grid"
     >
-      <div className="masonry-grid">
+      <div
+        className={
+          activeFilter === "Interior"
+            ? "grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3"
+            : "masonry-grid"
+        }
+      >
         {activeFilter === "Interior"
           ? INTERIOR_GALLERY_IMAGES.map((image, index) => (
               <article
-                className={`project-card group relative isolate overflow-hidden rounded-[1.5rem] bg-[#08111f] shadow-md ring-1 ring-black/5 ${image.size === "wide" ? "masonry-item-wide" : ""} ${image.size === "tall" ? "masonry-item-tall" : ""} ${image.size === "square" ? "masonry-item-square" : ""}`}
+                className="project-card group relative isolate aspect-square overflow-hidden rounded-[1.5rem] bg-[#08111f] shadow-md ring-1 ring-black/5"
                 key={image.src}
               >
                 <img
@@ -176,11 +211,7 @@ function ProjectsGridSection({
                   className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   decoding="async"
                   loading="lazy"
-                  sizes={
-                    image.size === "wide"
-                      ? "(max-width: 767px) 100vw, 66vw"
-                      : "(max-width: 767px) 100vw, 33vw"
-                  }
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                   src={image.src}
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-[#08111f]/80 via-transparent to-transparent" />
