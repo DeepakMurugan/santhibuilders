@@ -59,10 +59,7 @@ const INTERIOR_GALLERY_IMAGES = [
     alt: "Residential kitchen interior",
   },
 
-      {
-    src: "/images/pro/shan2.jpg",
-    alt: "Residential kitchen interior",
-  },
+
 
 
 ] as const;
