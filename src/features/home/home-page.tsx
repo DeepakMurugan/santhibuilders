@@ -659,53 +659,115 @@ function HomeTestimonialsSection({
   testimonialApi: CarouselApi | undefined;
 }) {
   return (
-    <section className={"relative overflow-visible bg-surface py-12 sm:py-section-gap"}>
-      <div className={"absolute top-1/2 left-0 w-full h-2/3 bg-primary/5 -skew-y-3 -z-10"}></div>
-      <div className={"max-w-container-max mx-auto px-margin-mobile md:px-gutter"}>
-        <div className={"mb-16"}>
-          <span className={"text-primary font-black tracking-[0.3em] uppercase text-xs mb-4 block"}>Testimonials</span>
-          <h2 className={"font-headline-lg text-3xl font-black sm:text-4xl lg:text-[2.75rem]"}>Client Real <span className={"text-primary "}>Stories</span></h2>
+    <section className="relative overflow-hidden bg-surface-container-low/60 py-14 sm:py-section-gap">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-12 size-80 rounded-full bg-primary/5 blur-3xl" />
+      <div className="mx-auto max-w-container-max px-margin-mobile md:px-gutter">
+        <div className="mb-10 flex flex-col gap-5 sm:mb-14 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span className="mb-3 inline-flex rounded-full border border-primary/15 bg-white px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-primary shadow-sm sm:text-xs">
+              Testimonials
+            </span>
+            <h2 className="font-headline-lg text-3xl font-black tracking-tight text-on-surface sm:text-4xl lg:text-[2.75rem]">
+              Client Real <span className="text-primary">Stories</span>
+            </h2>
+          </div>
+          <div className="hidden h-px flex-1 bg-gradient-to-r from-outline-variant/50 to-transparent md:mb-4 md:ml-10 md:block" />
         </div>
-        <div className={"relative"}>
-          <Carousel className={"testimonial-video-container"} opts={{ align: "start", loop: true }} setApi={setTestimonialApi}>
-            <CarouselContent className={"ml-0"}>
-              {testimonialHighlights.map((item, index) => (
-                <CarouselItem key={item.title} className={"pl-0 md:pl-4 md:basis-[92%] lg:basis-[88%]"}>
-                  <div className={"testimonial-slide flex flex-col items-stretch overflow-hidden rounded-[2rem] border border-outline-variant/20 bg-white shadow-2xl md:rounded-[3rem] lg:flex-row"}>
-                    <div className={"w-full lg:w-3/5 aspect-video lg:h-auto relative group overflow-hidden"}>
-                      <img alt={item.title} className={"w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"} src={testimonials[index].image} />
+        <div className="relative">
+          <Carousel
+            className="testimonial-video-container"
+            opts={{ align: "start", loop: true }}
+            setApi={setTestimonialApi}
+          >
+            <CarouselContent className="ml-0">
+              {testimonialHighlights.map((item, index) => {
+                const testimonial = testimonials[index];
+                if (!testimonial) {
+                  throw new Error(`Missing testimonial data for "${item.title}".`);
+                }
+
+                return (
+                  <CarouselItem
+                    className="pl-0 md:basis-[94%] md:pl-4 lg:basis-[88%]"
+                    key={item.title}
+                  >
+                  <article className="group relative grid overflow-hidden rounded-[1.75rem] border border-outline-variant/30 bg-white shadow-lg shadow-slate-900/5 transition-shadow duration-300 hover:shadow-2xl hover:shadow-slate-900/10 sm:rounded-[2.25rem] lg:grid-cols-[1.05fr_0.95fr]">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-slate-200 sm:aspect-[16/10] lg:aspect-auto lg:min-h-[25rem]">
+                      <img
+                        alt={testimonial.name}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        loading="lazy"
+                        src={testimonial.image}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-slate-950/10" />
                     </div>
-                    <div className={"relative flex w-full flex-col justify-center bg-surface-container-white p-6 md:p-10 lg:w-2/5 lg:p-12"}>
-                      <span className={"material-symbols-outlined text-primary/10 text-7xl md:text-9xl absolute -top-3 right-4 md:right-8 leading-none -z-10"}>format_quote</span>
-                      <h3 className={"relative mb-4 text-xl font-black leading-tight text-on-surface sm:text-2xl"}>{item.title}</h3>
-                      <p className={"relative text-base font-medium leading-relaxed text-on-surface-variant sm:text-lg"}>{item.description}</p>
-                      <div className={"relative mt-6 border-t border-outline-variant/20 pt-4"}>
-                        <p className={"font-black text-on-surface"}>{testimonials[index].name}</p>
-                        <p className={"mt-1 flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-on-surface-variant"}>
-                          <span className={"material-symbols-outlined text-sm"}>location_on</span>
-                          {testimonials[index].location}
+                    <div className="relative flex min-w-0 flex-col justify-center p-6 sm:p-9 md:p-10 lg:p-12">
+                      <span
+                        aria-hidden="true"
+                        className="material-symbols-outlined absolute right-5 top-3 text-6xl text-primary/10 sm:right-8 sm:top-5 sm:text-8xl"
+                      >
+                        format_quote
+                      </span>
+                      <div className="relative">
+                        <h3 className="mb-4 max-w-lg text-xl font-black leading-tight text-on-surface sm:text-2xl lg:text-3xl">
+                          {item.title}
+                        </h3>
+                        <p className="max-w-xl text-sm leading-relaxed text-on-surface-variant sm:text-base sm:leading-7 lg:text-lg">
+                          {item.description}
                         </p>
+                        <div className="mt-7 flex items-center gap-3 border-t border-outline-variant/30 pt-5 sm:mt-9">
+                          <span
+                            aria-hidden="true"
+                            className="material-symbols-outlined flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+                          >
+                            person
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-black text-on-surface sm:text-base">
+                              {testimonial.name}
+                            </p>
+                            <p className="mt-1 flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant sm:text-xs">
+                              <span
+                                aria-hidden="true"
+                                className="material-symbols-outlined text-sm text-primary"
+                              >
+                                location_on
+                              </span>
+                              {testimonial.location}
+                            </p>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </CarouselItem>
-              ))}
+                  </article>
+                  </CarouselItem>
+                );
+              })}
             </CarouselContent>
           </Carousel>
-          <div className={"flex justify-start gap-3 md:gap-4 mt-8 md:mt-10"}>
-            <button className={"w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all shadow-lg"} onClick={() => testimonialApi?.scrollPrev()} type={"button"}>
-              <span className={"material-symbols-outlined text-2xl md:text-3xl"}>west</span>
+          <div className="mt-6 flex justify-end gap-2.5 sm:mt-8">
+            <button
+              aria-label="Previous testimonial"
+              className="flex size-11 items-center justify-center rounded-full border border-outline-variant/60 bg-white text-on-surface transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-12"
+              onClick={() => testimonialApi?.scrollPrev()}
+              type="button"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined">
+                west
+              </span>
             </button>
-            <button className={"w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all shadow-lg"} onClick={() => testimonialApi?.scrollNext()} type={"button"}>
-              <span className={"material-symbols-outlined text-2xl md:text-3xl"}>east</span>
+            <button
+              aria-label="Next testimonial"
+              className="flex size-11 items-center justify-center rounded-full border border-outline-variant/60 bg-white text-on-surface transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-12"
+              onClick={() => testimonialApi?.scrollNext()}
+              type="button"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined">
+                east
+              </span>
             </button>
           </div>
         </div>
-
-
-
-
-
       </div>
     </section>
   );

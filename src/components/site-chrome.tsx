@@ -207,7 +207,10 @@ export function SiteFooter() {
             </p>
             <address className="not-italic space-y-3 text-sm leading-relaxed text-white/70">
               {OFFICE_LOCATIONS.map((office) => (
-                <p key={office.label}>{office.address.join(" ")}</p>
+                <p key={office.label}>
+                  <span className="mb-1 block font-bold text-white">{office.label}</span>
+                  {office.address.join(" ")}
+                </p>
               ))}
             </address>
           </div>

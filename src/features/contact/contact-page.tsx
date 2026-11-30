@@ -41,7 +41,7 @@ export function ContactPage() {
         <div className="mx-auto max-w-container-max px-margin-mobile md:px-gutter">
           <h2 className="text-2xl font-black text-on-surface sm:text-3xl">Our branches</h2>
           <div className="mt-5 grid gap-4 sm:mt-7 md:grid-cols-2 md:gap-6">
-            {OFFICE_LOCATIONS.map((office, index) => (
+            {OFFICE_LOCATIONS.map((office) => (
               <article
                 className="rounded-3xl border border-outline-variant/30 bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-7"
                 key={office.label}
@@ -54,7 +54,7 @@ export function ContactPage() {
                   </span>
                   <div className="min-w-0">
                     <p className="text-[10px] font-black uppercase tracking-[0.18em] text-primary sm:text-xs">
-                      Office {String(index + 1).padStart(2, "0")}
+                      {office.label}
                     </p>
                     <h3 className="mt-2 text-base font-black leading-snug text-on-surface sm:text-lg">
                       {office.address.map((line) => (
@@ -75,7 +75,7 @@ export function ContactPage() {
         <div className="mx-auto max-w-container-max px-margin-mobile md:px-gutter">
           <h2 className="text-2xl font-black text-on-surface sm:text-3xl">Find us</h2>
           <div className="mt-5 grid gap-5 sm:mt-7 md:grid-cols-2 md:gap-6">
-            {OFFICE_LOCATIONS.map((office, index) => {
+            {OFFICE_LOCATIONS.map((office) => {
               const address = encodeURIComponent(office.address.join(" "));
 
               return (
@@ -85,12 +85,12 @@ export function ContactPage() {
                 >
                   <div className="px-5 py-4 sm:px-6 sm:py-5">
                     <p className="text-[10px] font-black uppercase tracking-[0.18em] text-primary sm:text-xs">
-                      Office {String(index + 1).padStart(2, "0")}
+                      {office.label}
                     </p>
                     <h3 className="mt-1.5 text-sm font-bold leading-relaxed text-on-surface sm:text-base">
                       {office.address.map((line) => (
                         <span className="block" key={line}>
-                          {/* {line} */}
+                          {line}
                         </span>
                       ))}
                     </h3>
