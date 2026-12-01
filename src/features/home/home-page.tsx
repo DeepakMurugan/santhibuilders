@@ -114,7 +114,7 @@ const trustedClientLogos = [
 
 const faqItems = [
   {
-    question: "Average construction cost per sq ft in Puducherry ?",
+    question: "Average construction cost per sq ft in Puducherry?",
     answer:
       "Our premium construction packages start from ₹2,549 per sq ft, varying with material specifications and soil conditions. We provide detailed bills of quantities (BOQ) for total transparency.",
   },
@@ -210,10 +210,7 @@ function HomeHeroSection({
               <Link className={"flex items-center justify-center rounded-lg border border-white/30 bg-white/10 px-5 py-3 font-bold text-white backdrop-blur-md transition-all hover:bg-white hover:text-on-surface sm:px-6 sm:py-3.5"} to={"/projects"}>
                 {" "}View Projects{" "}
               </Link>
-              <a className={"flex items-center justify-center gap-2 rounded-lg border border-white/30 px-5 py-3 font-bold text-white transition-colors hover:bg-white/10 sm:px-6 sm:py-3.5"} href={"tel:+918838611658"}>
-                <span className={"material-symbols-outlined"}>call</span>
-                Call us
-              </a>
+            
             </div>
           </div>
         </div>
@@ -774,47 +771,90 @@ function HomeTestimonialsSection({
 }
 
 function HomeWhySection() {
+  const [portalApi, setPortalApi] = useState<CarouselApi>();
   const items = [
     {
-      title: "Dedicated Site Engineer",
-      icon: "engineering",
-      body: "A qualified professional on-site from foundation to finish, ensuring strict adherence to blueprints.",
+      image: "/images/sa1.jpeg",
+      alt: "Client portal construction timeline showing completed planning milestones",
+      label: "Stay informed",
+      title: "Real-Time Stage & Handover Countdown",
+      body: "Track each build stage and see the expected handover countdown in one place.",
     },
     {
-      title: "Structured Timelines",
-      icon: "analytics",
-      body: "Phased scheduling with weekly reports to ensure your project stays on track and delivers on time.",
-    },
-    {
-      title: "Structural Warranty",
-      icon: "construction",
-      body: "Financial transparency where you pay only for completed milestones, ensuring complete peace of mind.",
+      image: "/images/sam2.jpeg",
+      alt: "Client portal dashboard summarizing project progress, dates, and stages",
+      label: "Your project at a glance",
+      title: "Instant On-Site Photo & Note Updates",
+      body: "Get on-site photos and notes as work progresses, with updates easy to revisit.",
     },
   ] as const;
 
   return (
-    <section className={"relative overflow-hidden bg-surface-container-low/60 py-12 sm:py-section-gap"}>
-      <div className={"max-w-container-max mx-auto px-margin-mobile md:px-gutter"}>
-        <div className={"mb-10 grid items-end gap-6 md:mb-14 md:gap-10 lg:grid-cols-12"}>
-          <div className={"lg:col-span-8"}>
-            <h2 className={"font-headline-lg mb-4 text-3xl font-black leading-tight sm:text-4xl md:mb-5 lg:text-[2.75rem]"}>Why <span className={"text-primary italic"}>Santhi Builders</span>?</h2>
-            <p className={"text-sm sm:text-base md:text-lg text-on-surface-variant font-medium max-w-2xl"}>Traditional integrity meeting modern engineering precision at every milestone.</p>
+    <section className={"relative isolate overflow-hidden bg-gradient-to-br from-surface-container-low via-white to-primary/5 py-14 sm:py-section-gap"}>
+      <div aria-hidden={"true"} className={"pointer-events-none absolute -right-32 -top-24 -z-10 size-96 rounded-full bg-primary/10 blur-3xl"} />
+      <div aria-hidden={"true"} className={"pointer-events-none absolute -bottom-40 -left-32 -z-10 size-96 rounded-full bg-secondary/10 blur-3xl"} />
+      <div className={"mx-auto max-w-container-max px-margin-mobile md:px-gutter"}>
+        <div className={"mb-8 flex flex-col gap-6 sm:mb-10 md:mb-12 md:flex-row md:items-end md:justify-between"}>
+          <div className={"max-w-3xl"}>
+            <span className={"mb-4 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/80 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-primary shadow-sm sm:text-xs"}>
+              <span aria-hidden={"true"} className={"material-symbols-outlined text-base"}>visibility</span>
+              Your build, always in view
+            </span>
+            <h2 className={"font-headline-lg mb-4 text-3xl font-black leading-tight tracking-tight text-on-surface sm:text-4xl md:mb-5 lg:text-[2.75rem]"}>Complete Transparency Through <span className={"text-primary italic"}>OUR CLIENT PORTAL</span></h2>
+            <p className={"max-w-2xl text-sm font-medium leading-relaxed text-on-surface-variant sm:text-base md:text-lg"}>Building your dream space shouldn't feel like a black box. Log in anytime to track live progress, review stage-by-stage timelines, and see verified site photos.</p>
           </div>
-          <div className={"lg:col-span-4 text-left lg:text-right"}>
-            <Link className={"px-6 md:px-8 py-3.5 md:py-4 bg-white border-2 border-primary text-primary font-black rounded-xl hover:bg-primary hover:text-white transition-all shadow-xl inline-flex"} to={"/services"}>Explore All Features</Link>
+          <div className={"shrink-0"}>
+            <Link className={"inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-black text-white shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-7"} to={"/services"}>
+              Explore All Features
+              <span aria-hidden={"true"} className={"material-symbols-outlined text-lg"}>arrow_forward</span>
+            </Link>
           </div>
         </div>
-        <div className={"relative z-20 grid items-stretch gap-5 md:grid-cols-3 md:gap-7 lg:gap-8"}>
-          {items.map((item) => (
-            <div className={"card-interactive group h-full rounded-[2rem] border border-outline-variant/30 bg-white p-6 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-8 md:rounded-[2.5rem] lg:p-10"} key={item.title}>
-              <div className={"w-14 h-14 md:w-16 md:h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 md:mb-8 group-hover:scale-110 transition-transform"}>
-                <span className={"material-symbols-outlined text-4xl text-primary"}>{item.icon}</span>
-              </div>
-              <h4 className={"font-black text-lg md:text-xl mb-4 md:mb-5"}>{item.title}</h4>
-              <p className={"text-on-surface-variant text-sm md:text-base leading-relaxed opacity-80"}>{item.body}</p>
+        <Carousel
+          aria-label={"Client portal features"}
+          className={"relative"}
+          opts={{ align: "start", loop: false }}
+          setApi={setPortalApi}
+        >
+          <CarouselContent className={"ml-0 items-stretch"}>
+            {items.map((item) => (
+              <CarouselItem className={"basis-[88%] pl-3 sm:basis-[78%] md:basis-1/2 md:pl-4"} key={item.title}>
+                <article className={"card-interactive group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant/30 bg-white shadow-lg shadow-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10 sm:rounded-[2rem]"}>
+                  <div className={"relative aspect-video overflow-hidden bg-[#080b12]"}>
+                    <img alt={item.alt} className={"absolute inset-0 size-full object-contain"} loading={"lazy"} src={item.image} />
+                    <span className={"absolute left-4 top-4 rounded-full border border-white/25 bg-black/40 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-white backdrop-blur-md sm:left-5 sm:top-5 sm:text-xs"}>Client portal</span>
+                  </div>
+                  <div className={"flex flex-1 flex-col p-5 sm:p-6 lg:p-7"}>
+                    <p className={"mb-2 text-[10px] font-black uppercase tracking-[0.18em] text-primary sm:text-xs"}>{item.label}</p>
+                    <h3 className={"mb-2 line-clamp-2 text-lg font-black leading-tight text-on-surface sm:text-xl"}>{item.title}</h3>
+                    <p className={"line-clamp-2 text-sm leading-relaxed text-on-surface-variant sm:text-base"}>{item.body}</p>
+                  </div>
+                </article>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className={"mt-5 flex items-center justify-between gap-4 md:hidden"}>
+            <p className={"text-xs font-semibold text-on-surface-variant"}>Swipe to explore</p>
+            <div className={"flex items-center gap-2"}>
+              <button
+                aria-label={"Previous client portal feature"}
+                className={"flex size-10 items-center justify-center rounded-full border border-outline-variant/60 bg-white text-on-surface shadow-sm transition hover:border-primary hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"}
+                onClick={() => portalApi?.scrollPrev()}
+                type={"button"}
+              >
+                <span aria-hidden={"true"} className={"material-symbols-outlined"}>west</span>
+              </button>
+              <button
+                aria-label={"Next client portal feature"}
+                className={"flex size-10 items-center justify-center rounded-full border border-outline-variant/60 bg-white text-on-surface shadow-sm transition hover:border-primary hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"}
+                onClick={() => portalApi?.scrollNext()}
+                type={"button"}
+              >
+                <span aria-hidden={"true"} className={"material-symbols-outlined"}>east</span>
+              </button>
             </div>
-          ))}
-        </div>
+          </div>
+        </Carousel>
       </div>
     </section>
   );
@@ -1020,23 +1060,50 @@ function HomeEstimatorSection() {
 
 function HomeFaqSection() {
   return (
-    <section className={"bg-surface px-margin-mobile pb-12 pt-10 sm:pb-16 sm:pt-12 md:px-gutter"}>
-      <div className={"mx-auto max-w-4xl"}>
-        <div className={"flex flex-col items-center gap-6 md:gap-8 mb-8 md:mb-12 text-center mx-auto max-w-3xl"}>
-          <div className={"w-full"}>
-            <h2 className={"font-headline-lg mb-5 text-3xl font-black leading-tight sm:text-4xl md:text-5xl lg:text-6xl"}>FAQ <br /><span className={"text-primary italic"}>Questions</span></h2>
-            <div className={"w-24 h-2 bg-primary mb-6 mx-auto rounded-full"}></div>
-            <p className={"text-base sm:text-lg text-on-surface-variant font-medium"}>Clear answers for your construction journey.</p>
-          </div>
+    <section className={"relative isolate overflow-hidden border-y border-outline-variant/30 bg-gradient-to-br from-surface-container-low via-white to-primary/5 py-10 sm:py-12 lg:py-16"}>
+      <div aria-hidden={"true"} className={"pointer-events-none absolute -right-36 -top-32 -z-10 size-96 rounded-full bg-primary/10 blur-3xl"} />
+      <div aria-hidden={"true"} className={"pointer-events-none absolute -bottom-40 -left-36 -z-10 size-96 rounded-full bg-secondary/10 blur-3xl"} />
+      <div className={"mx-auto grid max-w-container-max gap-6 px-margin-mobile sm:gap-8 md:px-gutter lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12"}>
+        <div className={"min-w-0 lg:self-start"}>
+          <span className={"mb-4 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/80 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-primary shadow-sm sm:text-xs"}>
+            <span aria-hidden={"true"} className={"material-symbols-outlined text-base"}>help</span>
+            Here to help
+          </span>
+          <h2 className={"font-headline-lg max-w-xl text-3xl font-black leading-tight tracking-tight text-on-surface sm:text-4xl lg:text-5xl"}>
+            Frequently Asked <span className={"text-primary italic"}>Questions</span>
+          </h2>
+          <p className={"mt-4 max-w-xl text-sm font-medium leading-relaxed text-on-surface-variant sm:text-base lg:text-lg"}>
+            Clear answers to help you plan your construction journey with confidence.
+          </p>
+          <Link
+            className={"mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-outline-variant/60 bg-white px-5 py-2.5 text-sm font-bold text-on-surface shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"}
+            to={"/contact-us"}
+          >
+            Still have questions? Contact us
+            <span aria-hidden={"true"} className={"material-symbols-outlined text-lg"}>arrow_forward</span>
+          </Link>
         </div>
-        <div className={"space-y-6"}>
+        <div className={"min-w-0 space-y-3 sm:space-y-4"}>
           {faqItems.map((item, index) => (
-            <details className={"group bg-white rounded-[2rem] border border-outline-variant/30 overflow-hidden shadow-md"} key={item.question} open={index === 0}>
-              <summary className={"flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base font-black transition-colors group-open:text-primary sm:p-8 sm:text-xl"}>
-                {` ${item.question} `}
-                <span className={"material-symbols-outlined group-open:rotate-180 transition-transform bg-primary/10 p-2 rounded-full"}>expand_more</span>
+            <details
+              className={"group overflow-hidden rounded-2xl border border-outline-variant/40 bg-white/90 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg open:border-primary/25 open:bg-white sm:rounded-[1.5rem]"}
+              key={item.question}
+              open={index === 0}
+            >
+              <summary className={"flex cursor-pointer list-none items-center gap-3 p-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary sm:gap-4 sm:p-5 lg:p-6 [&::-webkit-details-marker]:hidden"}>
+                <span className={"flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/8 text-xs font-black text-primary transition-colors group-open:bg-primary group-open:text-white sm:size-10 sm:text-sm"}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className={"min-w-0 flex-1 text-sm font-extrabold leading-snug text-on-surface transition-colors group-open:text-primary sm:text-base lg:text-lg"}>
+                  {item.question}
+                </span>
+                <span aria-hidden={"true"} className={"material-symbols-outlined flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-container text-on-surface-variant transition-all duration-300 group-open:rotate-180 group-open:bg-primary/10 group-open:text-primary sm:size-10"}>
+                  expand_more
+                </span>
               </summary>
-              <div className={"border-t border-outline-variant/10 px-5 pb-6 pt-5 text-base leading-relaxed text-on-surface-variant sm:px-8 sm:pb-8 sm:pt-6 sm:text-lg"}>{` ${item.answer} `}</div>
+              <div className={"ml-16 mr-4 border-t border-outline-variant/30 pb-5 pt-4 text-sm leading-relaxed text-on-surface-variant sm:ml-[4.5rem] sm:mr-6 sm:pb-6 sm:pt-5 sm:text-base"}>
+                {item.answer}
+              </div>
             </details>
           ))}
         </div>
