@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useReveal } from "@/hooks/use-reveal";
 
-const supportWhatsapp = "https://wa.me/918838611658";
+const supportWhatsapp = "https://wa.me/ 919600958700 ";
 
 const heroSlides = [
   {

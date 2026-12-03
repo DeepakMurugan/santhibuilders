@@ -1,10 +1,10 @@
 export const COMPANY_NAME = "Santhi Builders";
 
 export const CONTACT_PHONE_DISPLAY = "+91 8838611658";
-export const CONTACT_PHONE_HREF = "tel:+918838611658";
+export const CONTACT_PHONE_HREF = "tel:+ 919600958700 ";
 export const CONTACT_EMAIL = "info@santhibuilders.in";
 export const CONTACT_EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
-export const WHATSAPP_LINK = "https://wa.me/918838611658";
+export const WHATSAPP_LINK = "https://wa.me/ 919600958700 ";
 
 export const OFFICE_LOCATIONS = [
   {
