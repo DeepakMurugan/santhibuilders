@@ -110,9 +110,24 @@ function ProjectDetail() {
         <img
           alt={`${project.title} residential project`}
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          decoding="async"
+          fetchPriority="high"
+          sizes="100vw"
           src={project.hero}
         />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,13,24,0.4)_0%,rgba(5,13,24,0.2)_46%,rgba(5,13,24,0.03)_100%),linear-gradient(0deg,rgba(5,13,24,0.32)_0%,transparent_65%)]" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,13,24,0.28)_0%,rgba(5,13,24,0.12)_46%,rgba(5,13,24,0.01)_100%),linear-gradient(0deg,rgba(5,13,24,0.4)_0%,transparent_70%)]" />
+        <Link
+          aria-label="Santhi Builders home"
+          className="absolute right-4 top-5 z-10 inline-flex items-center justify-center rounded-xl border border-white/50 bg-white/95 p-2.5 shadow-lg shadow-black/10 backdrop-blur-md transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-6 sm:top-6"
+          to="/"
+        >
+          <img
+            alt="Santhi Builders"
+            className="h-7 w-auto max-w-[115px] object-contain sm:h-8 sm:max-w-[150px]"
+            decoding="async"
+            src="/images/santhi%20logo.png"
+          />
+        </Link>
         <div className="mx-auto w-full max-w-container-max px-margin-mobile pb-10 pt-24 text-white md:px-margin-desktop md:pb-16 md:pt-28">
           <Link
             className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 md:mb-10"

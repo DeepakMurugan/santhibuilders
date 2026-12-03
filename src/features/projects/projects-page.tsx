@@ -58,6 +58,14 @@ const INTERIOR_GALLERY_IMAGES = [
     src: "/images/pro/sob6.jpg",
     alt: "Residential kitchen interior",
   },
+   {
+    src: "/images/pro/di3.jpeg",
+    alt: "Residential kitchen interior",
+  },
+   {
+    src: "/images/pro/di4.jpeg",
+    alt: "Residential kitchen interior",
+  },
 
 
 
@@ -102,8 +110,8 @@ function ProjectsHeroSection() {
           fetchPriority="high"
           src={"/images/hero2.jpeg"}
         />
-        <div className="absolute inset-0 bg-linear-to-r from-[#08111f]/70 via-[#08111f]/42 to-[#08111f]/8" />
-        <div className="absolute inset-0 bg-linear-to-t from-[#08111f]/24 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#08111f]/52 via-[#08111f]/24 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#08111f]/16 via-transparent to-transparent" />
       </div>
       <div className="relative z-10 mx-auto w-full max-w-container-max px-margin-mobile py-14 sm:py-20 md:px-gutter lg:py-24">
         <div className="max-w-3xl">
@@ -244,7 +252,7 @@ function ProjectsGridSection({
                   }
                   src={project.image}
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-[#08111f]/95 via-[#08111f]/35 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#08111f]/60 via-[#08111f]/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-5 sm:p-6 md:p-7">
                   <div className="mb-3 flex flex-wrap gap-2">
                     <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
