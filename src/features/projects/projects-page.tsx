@@ -247,8 +247,8 @@ function ProjectsGridSection({
                   loading="lazy"
                   sizes={
                     project.size === "wide"
-                      ? "(max-width: 767px) 100vw, 66vw"
-                      : "(max-width: 767px) 100vw, 33vw"
+                      ? "100vw"
+                      : "(max-width: 767px) 100vw, 50vw"
                   }
                   src={project.image}
                 />

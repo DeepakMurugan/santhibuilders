@@ -81,7 +81,7 @@ export const PROJECT_LISTING_ITEMS: ProjectListingItem[] = [
   {
     title: "Mr. Dinesh",
     type: "Residential",
-    image: "/images/pro/di1.jpeg",
+    image: "/images/pro/di2.jpeg",
     to: "/projects/mr-dinesh",
     slug: "mr-dinesh",
     size: "square",
