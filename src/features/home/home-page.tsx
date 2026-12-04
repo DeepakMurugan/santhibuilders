@@ -666,7 +666,7 @@ function HomeHandoverSection() {
     },
     {
       src: "/images/hk3.png",
-      alt: "A family receives a gift from the team at their new home",
+      alt: "A family receives a gifts from the team at their new home",
       title: "A warm welcome home",
     },
     {
