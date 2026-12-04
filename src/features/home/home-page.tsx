@@ -100,13 +100,19 @@ const trustedClientLogos = [
 
   {
     alt: "Partner 6",
-    src: "../images/clg.png",
+    src: "../images/la1.jpg",
     heightClass: "h-30 md:h-30",
   },
 
   {
     alt: "Partner 7",
-    src: "../images/mah.png",
+    src: "../images/la2.png",
+    heightClass: "h-30 md:h-30",
+  },
+
+    {
+    alt: "Partner 8",
+    src: "../images/la3.png",
     heightClass: "h-30 md:h-30",
   },
 
@@ -158,6 +164,7 @@ export function HomePage() {
       <HomeExpertiseSection />
       <HomeWhySection />
       <HomeProjectsSection portfolioApi={portfolioApi} residentialProjects={residentialProjects} setPortfolioApi={setPortfolioApi} />
+      <HomeHandoverSection />
       <HomeTestimonialsSection setTestimonialApi={setTestimonialApi} testimonialApi={testimonialApi} />
       <HomeTrustedClientsSection />
       <HomeSocialSection />
@@ -639,6 +646,165 @@ function HomeProjectsSection({
               </div>
               <span className="text-xs font-bold tabular-nums text-on-surface-variant">
                 {String(portfolioPosition.total).padStart(2, "0")}
+              </span>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function HomeHandoverSection() {
+  const [handoverApi, setHandoverApi] = useState<CarouselApi>();
+  const [position, setPosition] = useState({ index: 0, total: 0 });
+  const photos = [
+    {
+      src: "/images/hk1.jpeg",
+      alt: "Homeowners and the Santhi Builders team celebrate a house handover",
+      title: "A proud milestone",
+    },
+    {
+      src: "/images/hk3.png",
+      alt: "A family receives a gift from the team at their new home",
+      title: "A warm welcome home",
+    },
+    {
+      src: "/images/hk2.jpeg",
+      alt: "Family and builders gather to celebrate a completed home",
+      title: "A moment to remember",
+    },
+  ] as const;
+
+  useEffect(() => {
+    if (!handoverApi) {
+      return;
+    }
+
+    const updatePosition = () => {
+      setPosition({
+        index: handoverApi.selectedScrollSnap(),
+        total: handoverApi.scrollSnapList().length,
+      });
+    };
+
+    updatePosition();
+    handoverApi.on("select", updatePosition);
+    handoverApi.on("reInit", updatePosition);
+
+    return () => {
+      handoverApi.off("select", updatePosition);
+      handoverApi.off("reInit", updatePosition);
+    };
+  }, [handoverApi]);
+
+  return (
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-white via-surface-container-low/60 to-primary/5 py-14 sm:py-section-gap">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 -top-28 -z-10 size-80 rounded-full bg-primary/10 blur-3xl"
+      />
+      <div className="mx-auto max-w-container-max px-margin-mobile md:px-gutter">
+        <div className="mb-8 flex flex-col gap-6 sm:mb-10 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <span className="mb-3 block text-xs font-black uppercase tracking-[0.25em] text-primary">
+              Key handover
+            </span>
+            <h2 className="font-headline-lg text-3xl font-black leading-tight text-on-surface sm:text-4xl lg:text-[2.75rem]">
+              The keys to a <span className="text-primary">new beginning</span>
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-on-surface-variant sm:text-base">
+              Celebrating the people and proud moments behind every completed home.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 self-start md:self-auto">
+            <button
+              aria-label="Previous key handover photo"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-outline-variant/50 bg-white text-on-surface shadow-sm transition hover:border-primary hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-12"
+              onClick={() => handoverApi?.scrollPrev()}
+              type="button"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined">west</span>
+            </button>
+            <button
+              aria-label="Next key handover photo"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-outline-variant/50 bg-white text-on-surface shadow-sm transition hover:border-primary hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-12"
+              onClick={() => handoverApi?.scrollNext()}
+              type="button"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined">east</span>
+            </button>
+          </div>
+        </div>
+
+        <Carousel
+          aria-label="Key handover gallery"
+          opts={{ align: "start", loop: true }}
+          setApi={setHandoverApi}
+        >
+          <CarouselContent className="-ml-4 items-stretch">
+            {photos.map((photo, index) => (
+              <CarouselItem
+                className="basis-[90%] pl-4 sm:basis-[72%] md:basis-[55%] lg:basis-[44%]"
+                key={photo.src}
+              >
+                <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant/30 bg-white shadow-lg shadow-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:rounded-[2rem]">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-container-low">
+                    <img
+                      alt={photo.alt}
+                      className="absolute inset-0 h-full w-full object-contain"
+                      decoding="async"
+                      loading="lazy"
+                      sizes="(max-width: 639px) 90vw, (max-width: 767px) 72vw, (max-width: 1023px) 55vw, 44vw"
+                      src={photo.src}
+                    />
+                    <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-white/90 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-primary shadow-sm backdrop-blur sm:left-5 sm:top-5">
+                      Handover moment
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-4 p-5 sm:p-6">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                      <span aria-hidden="true" className="material-symbols-outlined">key</span>
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-on-surface-variant/70">
+                        Moment {String(index + 1).padStart(2, "0")}
+                      </p>
+                      <h3 className="mt-1 text-lg font-black text-on-surface sm:text-xl">
+                        {photo.title}
+                      </h3>
+                    </div>
+                  </div>
+                </article>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+
+        {position.total > 0 && (
+          <div className="mt-5 flex items-center justify-between gap-4">
+            <p className="text-xs font-medium text-on-surface-variant sm:text-sm">
+              Swipe or use the arrows to explore
+            </p>
+            <div className="flex shrink-0 items-center gap-2.5">
+              <span className="text-xs font-black tabular-nums text-primary">
+                {String(position.index + 1).padStart(2, "0")}
+              </span>
+              <div
+                aria-label="Handover gallery position"
+                aria-valuemax={position.total}
+                aria-valuemin={1}
+                aria-valuenow={position.index + 1}
+                className="h-1 w-16 overflow-hidden rounded-full bg-outline-variant/50 sm:w-24"
+                role="progressbar"
+              >
+                <span
+                  className="block h-full rounded-full bg-primary transition-[width] duration-300"
+                  style={{ width: `${((position.index + 1) / position.total) * 100}%` }}
+                />
+              </div>
+              <span className="text-xs font-bold tabular-nums text-on-surface-variant">
+                {String(position.total).padStart(2, "0")}
               </span>
             </div>
           </div>

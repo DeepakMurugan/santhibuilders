@@ -169,15 +169,15 @@ export const PROJECT_DETAILS: Record<string, ProjectDetailItem> = {
     subtitle: "Completed residential project in Villianur, Puducherry.",
     hero: "/images/pro/di2.jpeg",
     gallery: [
-      "/images/pro/di1.jpeg",
       "/images/pro/di2.jpeg",
+      "/images/pro/di1.jpeg",
       "/images/pro/di3.jpeg",
       "/images/pro/di4.jpeg",
     ],
     status: "Completed",
     location: "Villianur, Puducherry",
     builtUpArea: "2200 sq ft",
-    plotArea: "1885 sq ft",
+    plotArea: "1900 sq ft",
   },
 };
 
