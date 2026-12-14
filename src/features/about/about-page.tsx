@@ -75,10 +75,10 @@ function AboutHeroSection({ activeHeroSlide, currentSlide, onPrev, onNext, onSel
           <h1 className={"text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white leading-[1.05] tracking-tight"}>
             {` ${currentSlide.titlePrimary} `}
             <br />
-            <span className={"text-primary-container"}>{currentSlide.titleAccent}</span>
+            <span className={"text-secondary-container"}>{currentSlide.titleAccent}</span>
             {` ${currentSlide.titleSuffix} `}
           </h1>
-          <p className={"text-base sm:text-lg md:text-xl text-white/80 leading-relaxed font-medium max-w-2xl"}>{` ${currentSlide.description} `}</p>
+          <p className={"text-base sm:text-lg md:text-xl text-white leading-relaxed font-medium max-w-2xl"}>{` ${currentSlide.description} `}</p>
           <div className={"flex flex-wrap gap-4 md:gap-6 pt-3"}>
             <Link className={"bg-primary text-white px-7 md:px-10 py-3.5 md:py-5 rounded-lg font-black text-[10px] md:text-xs uppercase tracking-[0.2em] hover:bg-primary-container transition-all shadow-xl flex items-center gap-3"} to={"/projects"}>
               {" "}View Portfolio{" "}
@@ -261,7 +261,7 @@ function AboutPeopleSection() {
                 { value: "300+", label: "Quality Checks" },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <p className={"text-2xl font-[1000] leading-none text-black sm:text-3xl md:text-4xl lg:text-5xl"}>{stat.value}</p>
+                  <p className={"text-2xl font-[1000] leading-none text-black [-webkit-text-stroke:0.5px_currentColor] sm:text-3xl md:text-4xl lg:text-5xl"}>{stat.value}</p>
                   <p className={"mt-2 text-[9px] leading-tight text-on-surface-variant sm:text-[10px]"}>{stat.label}</p>
                 </div>
               ))}
