@@ -63,8 +63,7 @@ function AboutHeroSection({ activeHeroSlide, currentSlide, onPrev, onNext, onSel
             <div className={"w-full h-full bg-cover bg-center scale-105"} style={{ backgroundImage: `url('${slide.image}')` }}></div>
           </div>
         ))}
-        {/* <div className={"absolute inset-0 bg-gradient-to-r from-on-surface/65 via-on-surface/30 to-transparent"}></div> */}
-                <div className={"absolute inset-0 bg-gradient-to-r from-on-surface via-on-surface/60 to-transparent"}></div>
+        <div className={"construction-home-hero__overlay absolute inset-0"}></div>
         <div className={"blueprint-pattern absolute inset-0 opacity-10"}></div>
       </div>
       <div className={"relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-gutter w-full"}>
@@ -217,28 +216,63 @@ function AboutPeopleSection() {
   const teamMembers = [
     { name: "Lokesh Raj", designation: "Founder & CEO", image: "/images/team/founder.png" },
     { name: "Boobalan G", designation: "Quantity Surveyor & CAD Engineer", image: "/images/team/t1.png" },
-        { name: "Ravikumar S", designation: "Senior Site Engineer", image: "/images/team/t4.png" },
+    { name: "Ravikumar S", designation: "Senior Site Engineer", image: "/images/team/t4.png" },
     { name: "Prakash T", designation: "Site Engineer", image: "/images/team/t5.png" },
-
-        { name: "Shanthapriya H", designation: "Front Office & Admin Executive", image: "/images/team/t3.png" },
-
+    { name: "Shanthapriya H", designation: "Front Office & Admin Executive", image: "/images/team/t3.png" },
     { name: "Vasanthakumar M", designation: "Supervisor", image: "/images/team/t2.png" },
   ] as const;
 
+  const [founder, ...team] = teamMembers;
+
   return (
-    <section className={"bg-white py-section-gap"}>
+    <section aria-labelledby={"about-team-title"} className={"bg-white py-12 sm:py-16 md:py-section-gap"}>
       <div className={"mx-auto max-w-container-max px-margin-mobile md:px-gutter"}>
-        <div className={"mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between"}>
-          <div className={"max-w-2xl"}>
-            <span className={"mb-5 block border-l-4 border-primary pl-4 text-[10px] font-black uppercase tracking-[0.3em] text-primary"}>The people behind the work</span>
-            <h2 className={"text-4xl font-black leading-tight text-on-surface sm:text-5xl md:text-6xl"}>Meet our <span className={"text-primary"}>team.</span></h2>
-          </div>
-          <p className={"max-w-xl text-base leading-relaxed text-on-surface-variant sm:text-lg"}>Meet the people who bring every project together with expertise, care and commitment.</p>
+        <div className={"mb-8 text-center sm:mb-10"}>
+          <span className={"mb-2 block text-[10px] font-black uppercase tracking-[0.25em] text-primary"}>Santhi Builders Team</span>
+          <h2 className={"text-2xl font-black leading-tight text-on-surface sm:text-3xl md:text-4xl"} id={"about-team-title"}>
+            Leadership &amp; <span className={"text-primary"}>Execution</span>
+          </h2>
+          <p className={"mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-on-surface-variant sm:text-sm"}>
+            Meet the people who bring every project together with expertise, care and commitment.
+          </p>
         </div>
-        <div className={"grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:gap-6"}>
-          {teamMembers.map((member) => (
-            <article className={"group overflow-hidden rounded-2xl border border-outline-variant/30 bg-white shadow-sm transition-shadow hover:shadow-xl"} key={member.name}>
-              <div className={"aspect-[4/5] overflow-hidden bg-surface-container-low"}>
+
+        <article className={"mb-5 grid gap-5 rounded-2xl border border-outline-variant/30 bg-transparent p-4 shadow-sm sm:mb-6 sm:gap-7 sm:p-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] md:items-center md:gap-10 md:p-8"}>
+          <div className={"mx-auto aspect-square w-full max-w-[320px] overflow-hidden rounded-xl bg-slate-200 md:mx-0"}>
+            <img
+              alt={`${founder.name}, ${founder.designation}`}
+              className={"h-full w-full object-cover object-top"}
+              decoding={"async"}
+              height={950}
+              loading={"lazy"}
+              src={founder.image}
+              width={1080}
+            />
+          </div>
+          <div className={"min-w-0 py-1 md:py-4"}>
+            <span className={"inline-flex rounded-full bg-sky-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-sky-700"}>Leadership</span>
+            <h3 className={"mt-3 text-xl font-black tracking-tight text-on-surface sm:text-2xl"}>{founder.name}</h3>
+            <p className={"mt-1 text-xs font-medium text-primary sm:text-sm"}>{founder.designation}</p>
+            <div className={"mt-5 h-px w-10 bg-outline-variant sm:mt-6"}></div>
+            <div className={"mt-5 grid grid-cols-3 gap-3 sm:mt-6 sm:gap-6"}>
+              {[
+                { value: "9+", label: "Years of Trust" },
+                { value: "200+", label: "Homes Built" },
+                { value: "300+", label: "Quality Checks" },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <p className={"text-2xl font-[1000] leading-none text-black sm:text-3xl md:text-4xl lg:text-5xl"}>{stat.value}</p>
+                  <p className={"mt-2 text-[9px] leading-tight text-on-surface-variant sm:text-[10px]"}>{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <div className={"grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5"}>
+          {team.map((member) => (
+            <article className={"group overflow-hidden rounded-xl border border-outline-variant/30 bg-white text-center transition-shadow hover:shadow-lg"} key={member.name}>
+              <div className={"aspect-square overflow-hidden bg-surface-container-low"}>
                 <img
                   alt={`${member.name}, ${member.designation}`}
                   className={"h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"}
@@ -249,9 +283,9 @@ function AboutPeopleSection() {
                   width={1080}
                 />
               </div>
-              <div className={"p-3 sm:p-5"}>
-                <h3 className={"text-sm font-black text-on-surface sm:text-lg"}>{member.name}</h3>
-                <p className={"mt-1 text-xs leading-relaxed text-on-surface-variant sm:text-sm"}>{member.designation}</p>
+              <div className={"min-h-16 p-2.5 sm:min-h-20 sm:p-3"}>
+                <h3 className={"text-xs font-black text-on-surface sm:text-sm"}>{member.name}</h3>
+                <p className={"mt-1 text-[10px] leading-snug text-on-surface-variant sm:text-xs"}>{member.designation}</p>
               </div>
             </article>
           ))}
